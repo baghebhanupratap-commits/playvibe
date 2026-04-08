@@ -1,0 +1,176 @@
+// Version: 3.0.0
+type Counter__913421304 = {var value : Nat};
+type Data__159895909<T> = {var count : Nat__490723111; elements : [var ?T]};
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type Internal__667636161<T> =
+  {children : [var ?Node__92254746<T>]; data : Data__159895909<T>};
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__520550824<T> = {data : Data__159895909<T>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type List__415060402<T> = List__790383201<T>;
+type List__790383201<T> =
+  {
+    var blockIndex : Nat__490723111;
+    var blocks : [var [var ?T]];
+    var elementIndex : Nat__490723111
+  };
+type Map__158565046<K, V> = Map__297112838<K, V>;
+type Map__297112838<K, V> =
+  {var root : Node__46230540<K, V>; var size : Nat__490723111};
+type Map__605269027<K, V> = Map__158565046<K, V>;
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type Node__92254746<T> =
+  {#internal : Internal__667636161<T>; #leaf : Leaf__520550824<T>};
+type NotificationId__261776522 = NotificationId__307495059;
+type NotificationId__307495059 = Nat;
+type NotificationInternal__691151551 =
+  {
+    fromUserId : UserId__990689167;
+    id : NotificationId__261776522;
+    kind : NotificationKind__631533211;
+    playlistId : ?PlaylistId__388352270;
+    var read : Bool;
+    timestamp : Timestamp__515776233;
+    userId : UserId__990689167
+  };
+type NotificationKind__631533211 = {#follow; #like};
+type OldPlaylistInternal__21809724 =
+  {
+    var coverImageUrl : Text;
+    createdAt : Int;
+    creatorId : Principal;
+    var description : Text;
+    id : Nat;
+    var isPublic : Bool;
+    var likeCount : Nat;
+    var saveCount : Nat;
+    var songCount : Nat;
+    var title : Text;
+    var updatedAt : Int;
+    var viewCount : Nat
+  };
+type PlaylistId__388352270 = PlaylistId__689601730;
+type PlaylistId__502208194 = PlaylistId__689601730;
+type PlaylistId__689601730 = Nat;
+type PlaylistInternal__798261174 =
+  {
+    var collaborationEnabled : Bool;
+    var coverImageUrl : Text;
+    createdAt : Timestamp__316544481;
+    creatorId : UserId__312012378;
+    var description : Text;
+    id : PlaylistId__502208194;
+    var inviteCode : ?Text;
+    var isPublic : Bool;
+    var likeCount : Nat;
+    var saveCount : Nat;
+    var songCount : Nat;
+    var title : Text;
+    var updatedAt : Timestamp__316544481;
+    var viewCount : Nat
+  };
+type Set__532252804<T> = Set__710576254<T>;
+type Set__710576254<T> =
+  {var root : Node__92254746<T>; var size : Nat__490723111};
+type SongId__1064123383 = SongId__860514238;
+type SongId__860514238 = Nat;
+type Song__890040903 =
+  {
+    artist : Text;
+    duration : Text;
+    id : SongId__1064123383;
+    orderIndex : Nat;
+    playlistId : PlaylistId__502208194;
+    title : Text
+  };
+type Timestamp__301639476 = Int;
+type Timestamp__316544481 = Timestamp__301639476;
+type Timestamp__515776233 = Timestamp__301639476;
+type Timestamp__778030842 = Timestamp__301639476;
+type UserId__1043627770 = UserId__158757552;
+type UserId__158757552 = Principal;
+type UserId__312012378 = UserId__158757552;
+type UserId__990689167 = UserId__158757552;
+type UserInternal__993508630 =
+  {
+    var avatarUrl : Text;
+    var bio : Text;
+    var createdAt : Timestamp__778030842;
+    var displayName : Text;
+    var followerCount : Nat;
+    var followingCount : Nat;
+    id : UserId__1043627770
+  };
+actor ({
+  in follows :
+    Map__605269027<UserId__1043627770, Set__532252804<UserId__1043627770>>;
+  in likes :
+    Map__605269027<UserId__1043627770, Set__532252804<PlaylistId__502208194>>;
+  in nextPlaylistId : Counter__913421304;
+  in nextSongId : Counter__913421304;
+  in playlists :
+    Map__605269027<PlaylistId__502208194, OldPlaylistInternal__21809724>;
+  in saves :
+    Map__605269027<UserId__1043627770, Set__532252804<PlaylistId__502208194>>;
+  in songs : Map__605269027<SongId__1064123383, Song__890040903>;
+  in users : Map__605269027<UserId__1043627770, UserInternal__993508630>
+}, {
+  stable collaborators :
+    {
+      var root :
+        Node__46230540<PlaylistId__502208194,
+                        Set__532252804<UserId__1043627770>>;
+      var size : Nat__490723111
+    };
+  stable follows :
+    {
+      var root :
+        Node__46230540<UserId__1043627770, Set__532252804<UserId__1043627770>>;
+      var size : Nat__490723111
+    };
+  stable likes :
+    {
+      var root :
+        Node__46230540<UserId__1043627770,
+                        Set__532252804<PlaylistId__502208194>>;
+      var size : Nat__490723111
+    };
+  stable nextNotificationId : {var value : Nat};
+  stable nextPlaylistId : {var value : Nat};
+  stable nextSongId : {var value : Nat};
+  stable notifications :
+    {
+      var root :
+        Node__46230540<UserId__1043627770,
+                        List__415060402<NotificationInternal__691151551>>;
+      var size : Nat__490723111
+    };
+  stable playlists :
+    {
+      var root :
+        Node__46230540<PlaylistId__502208194, PlaylistInternal__798261174>;
+      var size : Nat__490723111
+    };
+  stable saves :
+    {
+      var root :
+        Node__46230540<UserId__1043627770,
+                        Set__532252804<PlaylistId__502208194>>;
+      var size : Nat__490723111
+    };
+  stable songs :
+    {
+      var root : Node__46230540<SongId__1064123383, Song__890040903>;
+      var size : Nat__490723111
+    };
+  stable users :
+    {
+      var root : Node__46230540<UserId__1043627770, UserInternal__993508630>;
+      var size : Nat__490723111
+    }
+}) ;

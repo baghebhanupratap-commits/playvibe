@@ -1,0 +1,144 @@
+type UserId = principal;
+type User = 
+ record {
+   avatarUrl: text;
+   bio: text;
+   createdAt: Timestamp;
+   displayName: text;
+   followerCount: nat;
+   followingCount: nat;
+   id: UserId;
+ };
+type UpdatePlaylistArgs = 
+ record {
+   coverImageUrl: text;
+   description: text;
+   isPublic: bool;
+   title: text;
+ };
+type Timestamp = int;
+type SongResult = 
+ record {
+   artist: text;
+   duration: text;
+   famousArtist: opt text;
+   title: text;
+ };
+type SongId = nat;
+type Song = 
+ record {
+   artist: text;
+   duration: text;
+   id: SongId;
+   orderIndex: nat;
+   playlistId: PlaylistId;
+   title: text;
+ };
+type PlaylistId = nat;
+type Playlist = 
+ record {
+   collaborationEnabled: bool;
+   coverImageUrl: text;
+   createdAt: Timestamp;
+   creatorId: UserId;
+   description: text;
+   id: PlaylistId;
+   inviteCode: opt text;
+   isPublic: bool;
+   likeCount: nat;
+   saveCount: nat;
+   songCount: nat;
+   title: text;
+   updatedAt: Timestamp;
+   viewCount: nat;
+ };
+type NotificationKind = 
+ variant {
+   follow;
+   like;
+ };
+type NotificationId = nat;
+type Notification = 
+ record {
+   fromUserId: UserId;
+   id: NotificationId;
+   kind: NotificationKind;
+   playlistId: opt PlaylistId;
+   read: bool;
+   timestamp: Timestamp;
+   userId: UserId;
+ };
+type JoinResult = 
+ variant {
+   err: text;
+   ok;
+ };
+type FeedPlaylist = 
+ record {
+   creator: User;
+   isLiked: bool;
+   isSaved: bool;
+   playlist: Playlist;
+ };
+type CreatePlaylistArgs = 
+ record {
+   coverImageUrl: text;
+   description: text;
+   isPublic: bool;
+   title: text;
+ };
+type CollabResult = 
+ variant {
+   err: text;
+   ok: text;
+ };
+type AddSongArgs = 
+ record {
+   artist: text;
+   duration: text;
+   orderIndex: nat;
+   title: text;
+ };
+service : {
+  addSong: (playlistId: PlaylistId, args: AddSongArgs) -> (opt Song);
+  createPlaylist: (args: CreatePlaylistArgs) -> (Playlist);
+  deletePlaylist: (playlistId: PlaylistId) -> (bool);
+  enableCollaboration: (playlistId: PlaylistId) -> (CollabResult);
+  followUser: (targetId: UserId) -> (bool);
+  getCollaborators: (playlistId: PlaylistId) -> (vec User) query;
+  getFollowers: (userId: UserId) -> (vec User) query;
+  getFollowing: (userId: UserId) -> (vec User) query;
+  getHomeFeed: (limit: nat, offset: nat) -> (vec FeedPlaylist);
+  getMyProfile: () -> (User);
+  getNotifications: () -> (vec Notification) query;
+  getPlaylist: (playlistId: PlaylistId) -> (opt Playlist);
+  getPlaylistSongs: (playlistId: PlaylistId) -> (vec Song) query;
+  getSavedPlaylists: () -> (vec FeedPlaylist);
+  getTrendingFeed: (limit: nat, offset: nat) -> (vec FeedPlaylist);
+  getUnreadCount: () -> (nat) query;
+  getUserPlaylists: (userId: UserId) -> (vec Playlist);
+  getUserProfile: (userId: UserId) -> (opt User) query;
+  hasLiked: (playlistId: PlaylistId) -> (bool) query;
+  hasSaved: (playlistId: PlaylistId) -> (bool) query;
+  isFollowingUser: (targetId: UserId) -> (bool) query;
+  joinCollaboration: (inviteCode: text) -> (JoinResult);
+  likePlaylist: (playlistId: PlaylistId) -> (bool);
+  markAllNotificationsRead: () -> ();
+  markNotificationRead: (id: NotificationId) -> ();
+  removeCollaborator: (playlistId: PlaylistId, userId: UserId) ->
+   (JoinResult);
+  removeSong: (playlistId: PlaylistId, songId: SongId) -> (bool);
+  reorderSong: (playlistId: PlaylistId, songId: SongId, newOrderIndex:
+   nat) -> (bool);
+  savePlaylist: (playlistId: PlaylistId) -> (bool);
+  searchPlaylists: (searchTerm: text, limit: nat, offset: nat) ->
+   (vec FeedPlaylist);
+  searchSongs: (searchTerm: text) -> (vec SongResult) query;
+  unfollowUser: (targetId: UserId) -> (bool);
+  unlikePlaylist: (playlistId: PlaylistId) -> (bool);
+  unsavePlaylist: (playlistId: PlaylistId) -> (bool);
+  updatePlaylist: (playlistId: PlaylistId, args: UpdatePlaylistArgs) ->
+   (bool);
+  updateProfile: (displayName: text, bio: text, avatarUrl: text) -> (bool);
+  viewPlaylist: (playlistId: PlaylistId) -> ();
+}

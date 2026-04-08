@@ -1,0 +1,24 @@
+{
+  "overview": "PlayVibe is an Instagram-style social platform for music playlists. Discover trending playlists, follow music fans, and create your own curated song collections. Features global song search with famous artist recognition, collaborative playlist editing, and live notifications.",
+  "features": [
+    "Home feed showing playlists from followed users",
+    "Trending playlists sorted by likes and saves",
+    "Global song search with famous artist/DJ icons",
+    "Collaborative playlists with invite links and co-editing",
+    "Real-time polling notifications for likes and follows",
+    "Unread notification badge in navigation",
+    "User profiles with follower stats and public playlists",
+    "Like, save, and share playlists",
+    "Privacy controls (public/private playlists)"
+  ],
+  "category": "social",
+  "tags": [
+    "music",
+    "playlists",
+    "social",
+    "discovery",
+    "collaboration",
+    "notifications"
+  ],
+  "last_updated": "2026-04-08T20:18:25.241Z"
+}
